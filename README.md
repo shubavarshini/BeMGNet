@@ -1,33 +1,32 @@
 # BeMGNet website
 
 Static website for the Berlin Metagenomics Network (BeMGNet), summarizing the 2026 project report.
-Plain HTML and CSS, with no build step, so it works directly on GitHub Pages.
+Plain HTML and CSS with a few lines of JavaScript for the contact form. There is no build step, so it works directly on GitHub Pages.
 
 ## Files
 
 - `index.html`: the whole site (single page)
 - `style.css`: styling
-- `assets/BeMGNet_Final_Report_2026.docx`: the full report, linked from the hero button
+- `assets/logo.png`, `assets/emblem.png`, `assets/favicon.png`: logo and derived icons
+- `assets/background.svg`: hero background
 - `.nojekyll`: tells GitHub Pages to serve the files as they are
 
-## Publish on GitHub Pages
+## Contact form
 
-1. Create a new repository on GitHub (e.g. `bemgnet`, or `<org>.github.io` for a root URL).
-2. Upload all files in this folder to the repository's `main` branch (or run the git commands below).
-3. In the repository go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. After a minute the site is live at `https://<user-or-org>.github.io/<repo>/`.
+The form posts to [FormSubmit](https://formsubmit.co) and is delivered to bemgnet@protonmail.com.
+
+1. After the site is live, submit the form once yourself.
+2. FormSubmit emails bemgnet@protonmail.com an **activation link**. Click it (check spam). Until you do, no messages are delivered.
+3. Optional but recommended: after activation, FormSubmit shows a random alias for the address. Replace `bemgnet@protonmail.com` with the alias in the two places in `index.html` (the form `action` and the `fetch` URL) so spam bots can't harvest the address from the page.
+
+If you later move to a custom domain, update the `_next` URL in the form.
+
+## Updating the site
 
 ```bash
-git init -b main
 git add .
-git commit -m "Initial BeMGNet website"
-git remote add origin https://github.com/<user-or-org>/<repo>.git
-git push -u origin main
+git commit -m "describe your change"
+git push
 ```
 
-## Things to fill in
-
-- Contact email, mailing-list sign-up and LinkedIn links: see the `TODO` comment near the end of `index.html`.
-- Optional: replace the `.docx` with a PDF export of the report and update the link in `index.html`.
-- Optional: add institution logos (BUA, FU, Charité, RKI, MDC) in `assets/` and reference them in the footer. Check each organization's logo-use rules first.
-- Optional custom domain: add it under Settings → Pages.
+The live site refreshes within a minute or two.
